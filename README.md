@@ -528,4 +528,4 @@ a separate package distributed under the GNU General Public License v3; it is no
 repository and is installed only as an optional dependency. All other dependencies are distributed
 under permissive licenses.
 
-Author and maintainer: Fazel Mirzaei (<fazel.mirzaei@psi.ch>).
+Author and maintainer: Arvin Fazel Mirzaei (<fazel.mirzaei@psi.ch>).
