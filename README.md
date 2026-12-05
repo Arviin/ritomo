@@ -73,24 +73,32 @@ reference-based subtraction in the projection domain followed by reconstruction 
 
 ### Model
 
-Let *p*<sub>k</sub>(*u*,*v*) = −ln *T*<sub>k</sub>(*u*,*v*) be the attenuation projection *k*
-(angle θ<sub>k</sub>, time *t*<sub>k</sub>). The attenuation field is written relative to a
-reference state,
+Let $`p_k(u,v) = -\ln T_k(u,v)`$ be the attenuation projection $`k`$ (angle $`\theta_k`$,
+time $`t_k`$). The attenuation field is written relative to a reference state:
 
-$$\mu(\mathbf r,t)=\mu_\mathrm{ref}(\mathbf r)+\Delta\mu(\mathbf r,t). \tag{1}$$
+```math
+\mu(\mathbf{r},t) = \mu_\mathrm{ref}(\mathbf{r}) + \Delta\mu(\mathbf{r},t) \qquad (1)
+```
 
-With the linear ray-integral operator *A*<sub>θ</sub>,
+With the linear ray-integral operator $`A_\theta`$:
 
-$$p_k \approx A_{\theta_k}\mu_\mathrm{ref} + A_{\theta_k}\Delta\mu(\cdot,t_k)+\epsilon_k,\qquad
-p_{\mathrm{ref},k}\approx A_{\theta_k}\mu_\mathrm{ref}+\epsilon_{\mathrm{ref},k}, \tag{2}$$
+```math
+p_k \approx A_{\theta_k}\,\mu_\mathrm{ref} + A_{\theta_k}\,\Delta\mu(\cdot,t_k) + \epsilon_k \qquad (2a)
+```
+
+```math
+p_{\mathrm{ref},k} \approx A_{\theta_k}\,\mu_\mathrm{ref} + \epsilon_{\mathrm{ref},k} \qquad (2b)
+```
 
 so the **residual projection**
 
-$$r_k = p_k - p_{\mathrm{ref},k} \approx A_{\theta_k}\Delta\mu(\cdot,t_k) + \epsilon_k - \epsilon_{\mathrm{ref},k} \tag{3}$$
+```math
+r_k = p_k - p_{\mathrm{ref},k} \approx A_{\theta_k}\,\Delta\mu(\cdot,t_k) + \epsilon_k - \epsilon_{\mathrm{ref},k} \qquad (3)
+```
 
 encodes the signed change (positive where attenuation increased). For a measured, angularly
-corresponding reference transmission *T*<sub>0,k</sub>, *r*<sub>k</sub> = −ln(*T*<sub>k</sub>/*T*<sub>0,k</sub>).
-Δμ is reconstructed from the residuals of each window and added to μ<sub>ref</sub>.
+corresponding reference transmission $`T_{0,k}`$, this is $`r_k = -\ln\left(T_k / T_{0,k}\right)`$.
+$`\Delta\mu`$ is reconstructed from the residuals of each window and added to $`\mu_\mathrm{ref}`$.
 
 ### Workflow
 
