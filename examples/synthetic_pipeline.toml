@@ -1,0 +1,42 @@
+# Configuration used by examples/pipeline_from_files.py.
+# It reconstructs the synthetic files written by that script and serves as a
+# worked example of a configuration for your own data (see also
+# `ritomo template` for a fully annotated template).
+
+[input]
+projections = "data/projections"      # directory of 2D TIFF files (natural order)
+flats = "data/open_beam.tif"           # multi-page TIFF
+darks = "data/dark.tif"
+data_type = "raw"
+
+[acquisition]
+frame_interval = 0.01                  # 100 frames per second
+rotation_period = 1.0                  # one revolution per second -> 3.6 deg per frame
+exposure_time = 0.01
+pixel_size = 0.03                      # cm -> attenuation in 1/cm
+length_unit = "cm"
+center_of_rotation = "auto"
+
+[preprocessing]
+dose_roi = [0, 8, 0, 6]                # open-beam strip at the left detector edge
+
+[reference]
+mode = "measured"
+frames = [0, 300]                      # three quasi-stationary rotations
+matching = "nearest"
+angular_offset_deg = 0.0
+volume_method = "sirt"
+volume_iterations = 150
+
+[reconstruction]
+method = "sirt"
+dynamic_frames = [300, -1]
+angular_range_deg = 180.0
+window_step = 1
+sirt_iterations = 30
+chunk_rows = 4
+
+[output]
+file = "results/pipeline_example.h5"
+save_every = 10
+overwrite = true

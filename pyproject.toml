@@ -1,0 +1,157 @@
+# =============================================================================
+#  ritomo - Reference-informed residual tomography for dynamic imaging
+#
+#  This file is the single configuration point of the repository:
+#    * [project] / [build-system]  Python package metadata (pip-installable)
+#    * [tool.pixi.*]                 reproducible environments and tasks (Pixi)
+#    * [tool.pytest] / [tool.ruff]   test and lint configuration
+#
+#  Reconstruction parameters are NOT configured here; they live in separate
+#  TOML files (see examples/).
+# =============================================================================
+
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ritomo"
+version = "0.1.0"
+description = "Reference-informed residual reconstruction for high-speed, count-limited, time-resolved tomography with sliding angular windows."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Fazel Mirzaei", email = "fazel.mirzaei@psi.ch" }]
+maintainers = [{ name = "Fazel Mirzaei", email = "fazel.mirzaei@psi.ch" }]
+requires-python = ">=3.11"
+keywords = [
+    "tomography",
+    "dynamic tomography",
+    "4D imaging",
+    "neutron imaging",
+    "X-ray imaging",
+    "reconstruction",
+    "SIRT",
+    "filtered back projection",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "tifffile>=2023.1",
+    "h5py>=3.8",
+]
+
+[project.optional-dependencies]
+fits = ["astropy>=5.3"]
+astra = ["astra-toolbox>=2.2"]
+test = ["pytest>=7.4"]
+
+[project.scripts]
+ritomo = "ritomo.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ritomo"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/ritomo", "tests", "examples", "README.md", "LICENSE", "CITATION.cff"]
+
+# -----------------------------------------------------------------------------
+#  Pixi: reproducible environments
+# -----------------------------------------------------------------------------
+[tool.pixi.workspace]
+name = "ritomo"
+channels = ["conda-forge"]
+platforms = [
+    "linux-64",
+    "osx-64",
+    "osx-arm64",
+    "win-64",
+    # CUDA-enabled variants, used only by the optional `gpu` environment.
+    { name = "linux-64-cuda", subdir = "linux-64", cuda = "12" },
+    { name = "win-64-cuda", subdir = "win-64", cuda = "12" },
+]
+
+# Default (CPU) environment: everything needed to run the package, the tests,
+# the synthetic demonstration and the optional ASTRA CPU backend.
+[tool.pixi.dependencies]
+python = ">=3.11,<3.14"
+numpy = ">=1.24"
+scipy = ">=1.10"
+matplotlib-base = ">=3.7"
+tifffile = ">=2023.1"
+h5py = ">=3.8"
+astropy-base = ">=5.3"
+astra-toolbox = ">=2.2"
+
+[tool.pixi.pypi-dependencies]
+ritomo = { path = ".", editable = true }
+
+[tool.pixi.feature.cpu]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
+
+[tool.pixi.feature.test.dependencies]
+pytest = ">=7.4"
+ruff = ">=0.5"
+
+[tool.pixi.feature.notebook.dependencies]
+jupyterlab = ">=4"
+ipykernel = ">=6"
+nbclient = ">=0.10"
+nbformat = ">=5.9"
+
+# Optional CUDA environment. conda-forge provides CUDA builds of the ASTRA
+# Toolbox for Linux and Windows only (no CUDA on macOS).
+[tool.pixi.feature.gpu]
+platforms = ["linux-64-cuda", "win-64-cuda"]
+
+[tool.pixi.feature.gpu.dependencies]
+astra-toolbox = { version = ">=2.2", build = "cuda*" }
+pytest = ">=7.4"
+
+[tool.pixi.environments]
+default = { features = ["cpu", "test"], solve-group = "default" }
+notebook = { features = ["cpu", "test", "notebook"], solve-group = "default" }
+gpu = { features = ["gpu"] }
+
+[tool.pixi.tasks]
+check = { cmd = "ritomo check", description = "Verify the installation and report available backends" }
+demo = { cmd = "ritomo demo --output results/demo", description = "Run the synthetic demonstration (figures and metrics in results/demo)" }
+demo-quick = { cmd = "ritomo demo --quick --output results/demo-quick", description = "Fast, reduced-size synthetic demonstration" }
+reconstruct = { cmd = "ritomo run", description = "Run the reconstruction pipeline: pixi run reconstruct <config.toml>" }
+template = { cmd = "ritomo template", description = "Write an annotated configuration template: pixi run template my_config.toml" }
+test = { cmd = "pytest", description = "Run the automated test suite" }
+lint = { cmd = "ruff check src tests examples", description = "Static code checks" }
+example-pipeline = { cmd = "python examples/pipeline_from_files.py", description = "End-to-end example: write synthetic files, then reconstruct them from a TOML configuration" }
+
+[tool.pixi.feature.notebook.tasks]
+notebook = { cmd = "jupyter lab notebooks/introduction.ipynb", description = "Open the introductory notebook" }
+notebook-check = { cmd = "python tests/execute_notebook.py notebooks/introduction.ipynb", description = "Execute the notebook headlessly" }
+
+# -----------------------------------------------------------------------------
+#  Tooling
+# -----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ritomo"]
+known-local-folder = ["conftest"]

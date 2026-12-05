@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the software and the associated
+  manuscript listed under "preferred-citation".
+title: "ritomo: reference-informed residual reconstruction for time-resolved tomography"
+type: software
+authors:
+  - family-names: Mirzaei
+    given-names: Fazel
+    email: fazel.mirzaei@psi.ch
+version: 0.1.0
+date-released: "2026-12-05"
+license: BSD-3-Clause
+keywords:
+  - dynamic tomography
+  - time-resolved tomography
+  - neutron imaging
+  - X-ray imaging
+  - image reconstruction
+abstract: >-
+  ritomo reconstructs continuously acquired, count-limited parallel-beam
+  tomography data in overlapping angular windows. A higher-statistics
+  reference state is reconstructed once from quasi-stationary rotations;
+  for every window only the attenuation change relative to the reference is
+  reconstructed from residual projections and added back. Conventional FBP
+  and SIRT are included for comparison, together with tools for angular
+  correspondence, quantitative assessment and a synthetic validation.
+preferred-citation:
+  type: unpublished
+  title: >-
+    Sub-Second Neutron Tomography? Pushing the Temporal Limits of Neutron
+    Tomography at Paul Scherrer Institute (PSI)
+  authors:
+    - family-names: Mirzaei
+      given-names: Fazel
+  year: 2026
+  notes: "Manuscript in preparation; the complete author list will be added on publication."

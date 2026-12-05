@@ -1,0 +1,19 @@
+# Settings for the synthetic demonstration: ritomo demo --config examples/demo_settings.toml
+# Every key is optional; the values below are the defaults.
+[demo]
+n_det = 176                 # detector columns
+n_rows = 16                 # detector rows (slices)
+field_of_view = 3.52        # cm
+rotation_period = 1.0       # s
+frame_interval = 0.01       # s
+exposure_time = 0.01        # s
+reference_rotations = 5
+dynamic_duration = 3.0      # s
+event_start = 0.4           # s after the onset of the dynamic phase
+event_end = 2.6
+incident_counts = 200.0     # mean open-beam counts per pixel and frame
+count_levels = [50.0, 200.0, 1000.0, 5000.0]
+sirt_iterations = 50
+reference_method = "sirt"   # reconstruction of the reference volume
+eval_times = [0.9, 1.5, 2.1]
+seed = 7

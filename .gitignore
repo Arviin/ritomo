@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Pixi environments (the lock file pixi.lock IS tracked)
+.pixi/
+
+# Outputs of demos, examples and runs
+results/
+examples/data/
+examples/results/
+*.h5.partial
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
