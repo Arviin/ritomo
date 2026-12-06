@@ -10,7 +10,7 @@ back projection (FBP) and SIRT of the complete attenuation are included for comp
 with tools for angular correspondence, quantitative assessment, and a fully synthetic validation.
 
 The software accompanies the manuscript listed under [Citation](#citation). It implements and
-integrates **established** reconstruction principles; it does not introduce a new mathematical
+integrates reconstruction principles; it does not introduce a new mathematical
 reconstruction method.
 
 ---
